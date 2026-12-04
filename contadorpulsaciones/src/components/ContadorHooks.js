@@ -21,7 +21,7 @@ function ContadorHooks() {
           type="button"
           aria-label="Decrementar"
           disabled={count === 0}
-          onClick={() => setCount((currentCount) => Math.max(0, currentCount - 1))}
+          onClick={() => setCount((currentCount) =>  currentCount - 1)}
         >
           -1
         </button>

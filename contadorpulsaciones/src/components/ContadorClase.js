@@ -11,7 +11,7 @@ class ContadorClase extends Component {
   };
 
   decrement = () => {
-    this.setState(({ count }) => ({ count: Math.max(0, count - 1) }));
+    this.setState(({ count }) => ({ count: count - 1 }));
   };
 
   reset = () => {
