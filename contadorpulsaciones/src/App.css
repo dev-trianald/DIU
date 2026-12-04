@@ -1,38 +1,116 @@
 .App {
+  min-height: 100vh;
+  padding: 48px 24px;
+  box-sizing: border-box;
+}
+
+.page-header {
+  margin: 0 auto 32px;
+  max-width: 760px;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.page-header h1 {
+  margin: 0 0 8px;
+  color: #202b3c;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.page-header p {
+  margin: 0;
+  color: #586579;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.counters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: 24px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.container-counter {
+  display: grid;
+  grid-template-columns: auto minmax(0, 500px) auto;
+  grid-template-rows: auto auto auto;
+  grid-template-areas:
+    ". title ."
+    ". counter ."
+    ". buttons .";
+  align-content: center;
+  min-height: 260px;
+  padding: 24px;
+  border: 1px solid #dce2ea;
+  border-radius: 12px;
+  background-color: #fff;
+  box-shadow: 0 8px 24px rgb(32 43 60 / 8%);
+}
+
+.counter-title {
+  grid-area: title;
+  justify-self: center;
+  margin: 0;
+  color: #202b3c;
+}
+
+.counter {
+  grid-area: counter;
+  justify-self: center;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  color: #202b3c;
+  font-size: 56px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.buttons {
+  grid-area: buttons;
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  justify-self: center;
+  flex-wrap: wrap;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 10px;
 }
 
-.App-link {
-  color: #61dafb;
+.buttons button {
+  min-height: 42px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.buttons button:focus-visible {
+  outline: 3px solid #202b3c;
+  outline-offset: 3px;
+}
+
+.buttons button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.incButton {
+  background-color: red;
+}
+
+.decButton {
+  background-color: #315a9b;
+}
+
+.resetButton {
+  background-color: #586579;
+}
+
+@media (max-width: 480px) {
+  .App {
+    padding: 32px 16px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .container-counter {
+    padding: 20px 12px;
   }
 }

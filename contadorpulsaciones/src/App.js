@@ -1,24 +1,19 @@
-import logo from './logo.svg';
+import ContadorHooks from './components/ContadorHooks';
+import ContadorClase from './components/ContadorClase';
 import './App.css';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+    <main className="App">
+      <header className="page-header">
+        <h1>Contador de pulsaciones</h1>
+        <p>Dos formas de gestionar el estado en React: Hooks y componentes de clase.</p>
       </header>
-    </div>
+      <div className="counters">
+        <ContadorHooks />
+        <ContadorClase />
+      </div>
+    </main>
   );
 }
 
