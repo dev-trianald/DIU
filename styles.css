@@ -1,0 +1,80 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 3rem 1.5rem;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #dfedff, #adcaf8);
+  color: #4e6bb7;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  width: min(100%, 680px);
+  padding: 2.5rem;
+  border: 2px solid #a4b0ef;
+  border-radius: 1.5rem;
+  background: #dfedff;
+  box-shadow: 0 20px 50px rgb(78 107 183 / 20%);
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  color: #4e6bb7;
+}
+
+p {
+  margin: 0;
+  color: #4e6bb7;
+  line-height: 1.6;
+}
+
+ul {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  display: block;
+  padding: 1.25rem 1.5rem;
+  border: 2px solid #a4b0ef;
+  border-radius: 1rem;
+  background: #adcaf8;
+  color: #4e6bb7;
+  font-size: 1.15rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+a:hover,
+a:focus-visible {
+  border-color: #4e6bb7;
+  background: #4e6bb7;
+  color: #dfedff;
+  transform: translateY(-2px);
+}
+
+a span {
+  display: block;
+  margin-top: 0.35rem;
+  color: inherit;
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+@media (max-width: 480px) {
+  main {
+    padding: 1.5rem;
+  }
+}

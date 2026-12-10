@@ -59,6 +59,7 @@ jobs:
         run: |
           mkdir -p _site/contadorpulsaciones _site/calculadora
           cp index.html _site/index.html
+          cp styles.css _site/styles.css
           cp -R contadorpulsaciones/build/. _site/contadorpulsaciones/
           cp -R calculadora/build/. _site/calculadora/
 
