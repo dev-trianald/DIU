@@ -37,7 +37,7 @@ class App extends Component {
       this.state;
 
     // Limpiar todo
-    if (label == "AC") {
+    if (label === "AC") {
       this.setState({
         displayValue: "0",
         previousValue: null,
@@ -48,7 +48,7 @@ class App extends Component {
     }
 
     // Punto decimal
-    if (label == ".") {
+    if (label === ".") {
       if (waitingForOperand) {
         this.setState({
           displayValue: "0.",
@@ -63,8 +63,8 @@ class App extends Component {
     }
 
     // Cambiar el signo
-    if (label == "+/-") {
-      if (displayValue != "0" && displayValue != "Error") {
+    if (label === "+/-") {
+      if (displayValue !== "0" && displayValue !== "Error") {
         const result = this.calculate(displayValue, "-1", "×");
         this.setState({
           displayValue: result,
@@ -95,7 +95,7 @@ class App extends Component {
     }
 
     // Btn porcentaje
-    if (label == "%") {
+    if (label === "%") {
       if (displayValue !== "Error") {
         const result = this.calculate(displayValue, "100", "÷");
         this.setState({
@@ -106,8 +106,8 @@ class App extends Component {
     }
 
     // Btn igual
-    if (label == "=") {
-      if (operator && previousValue != null) {
+    if (label === "=") {
+      if (operator && previousValue !== null) {
         const result = this.calculate(previousValue, displayValue, operator);
         this.setState({
           displayValue: result,
