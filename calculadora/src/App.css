@@ -15,6 +15,40 @@ body {
   align-items: center;
 }
 
+.calculators-page {
+  width: min(100%, 1100px);
+  padding: 32px 16px;
+}
+
+.calculators-header {
+  margin-bottom: 24px;
+  color: #DFEDFF;
+  text-align: center;
+}
+
+.calculators-header h1 {
+  margin-bottom: 8px;
+}
+
+.calculators-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-items: center;
+  gap: 24px;
+}
+
+.calculator-version {
+  width: 100%;
+}
+
+.calculator-version h2 {
+  min-height: 2.5rem;
+  margin-bottom: 12px;
+  color: #DFEDFF;
+  font-size: 1.15rem;
+  text-align: center;
+}
+
 /* Contenedor principal de la calculadora (mantiene tus colores intactos y gana profundidad) */
 .calculator {
   width: 330px;
@@ -25,6 +59,19 @@ body {
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75),
               0 0 30px rgba(164, 176, 239, 0.25),
               inset 0 2px 6px rgba(255, 255, 255, 0.8);
+}
+
+@media (max-width: 720px) {
+  .calculators-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  .calculator {
+    width: 100%;
+    padding: 16px;
+  }
 }
 
 /* Pantalla digital en el tono azul oscuro (#4E6BB7) para máximo contraste */

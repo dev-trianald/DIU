@@ -27,11 +27,7 @@ function CalculatorHooks() {
       if (!Number.isFinite(result)) {
         return "Error";
       }
-
-      const formattedResult = Number.isInteger(result)
-        ? result
-        : parseFloat(result.toFixed(10));
-      return String(formattedResult);
+      return String(result);
     } catch {
       return "Error";
     }

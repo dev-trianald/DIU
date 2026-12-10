@@ -65,7 +65,7 @@ class App extends Component {
     // Cambiar el signo
     if (label == "+/-") {
       if (displayValue != "0" && displayValue != "Error") {
-        const result = this.calculate(displayValue, "-1", "x");
+        const result = this.calculate(displayValue, "-1", "×");
         this.setState({
           displayValue: result,
         });
@@ -74,7 +74,7 @@ class App extends Component {
     }
 
     // Operadores en una misma linea
-    if (["+", "-", "x", "÷"].includes(label)) {
+    if (["+", "-", "x", "×", "÷"].includes(label)) {
       if (operator && !waitingForOperand && previousValue !== null) {
         // Si ya habia operacion
         const result = this.calculate(previousValue, displayValue, operator);
