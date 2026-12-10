@@ -27,9 +27,11 @@ jobs:
         with:
           node-version: 20
           cache: npm
-          cache-dependency-path: contadorpulsaciones/package-lock.json
+          cache-dependency-path: |
+            contadorpulsaciones/package-lock.json
+            calculadora/package-lock.json
 
-      - name: Install dependencies
+      - name: Install counter dependencies
         run: npm ci
         working-directory: contadorpulsaciones
 
@@ -37,14 +39,33 @@ jobs:
         run: npm test -- --watchAll=false
         working-directory: contadorpulsaciones
 
-      - name: Build app
+      - name: Build counter
         run: npm run build
         working-directory: contadorpulsaciones
+        env:
+          PUBLIC_URL: .
+
+      - name: Install calculator dependencies
+        run: npm ci
+        working-directory: calculadora
+
+      - name: Build calculator
+        run: npm run build
+        working-directory: calculadora
+        env:
+          PUBLIC_URL: .
+
+      - name: Prepare Pages site
+        run: |
+          mkdir -p _site/contadorpulsaciones _site/calculadora
+          cp index.html _site/index.html
+          cp -R contadorpulsaciones/build/. _site/contadorpulsaciones/
+          cp -R calculadora/build/. _site/calculadora/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: contadorpulsaciones/build
+          path: _site
 
   deploy:
     environment:
