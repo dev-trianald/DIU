@@ -6,14 +6,24 @@
     <title>Redirigiendo...</title>
     <script>
       (function () {
-        var target = window.location.pathname.indexOf("/DIU/tutoriales") === 0
-          ? "/DIU/tutoriales/"
-          : "/DIU/";
-        window.location.replace(target);
+        var base = "/DIU/tutoriales/";
+        var path = window.location.pathname;
+        if (path === "/DIU/tutoriales") {
+          window.location.replace(base);
+        } else if (path.indexOf(base) === 0) {
+          var rest = path.slice(base.length) + window.location.search + window.location.hash;
+          if (rest) {
+            window.location.replace(base + "?redirect=" + encodeURIComponent(rest));
+          } else {
+            window.location.replace(base);
+          }
+        } else {
+          window.location.replace("/DIU/");
+        }
       })();
     </script>
   </head>
   <body>
-    <p>Redirigiendo a <a href="/DIU/">Proyectos DIU</a>...</p>
+    <p>Redirigiendo a <a href="/DIU/tutoriales/">Tutoriales</a>...</p>
   </body>
 </html>

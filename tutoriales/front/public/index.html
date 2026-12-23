@@ -25,6 +25,20 @@
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
     <title>Tutoriales</title>
+    <script>
+      (function () {
+        var search = window.location.search;
+        if (search && search.indexOf("redirect=") !== -1) {
+          var match = search.match(/[?&]redirect=([^&]*)/);
+          if (match) {
+            var target = decodeURIComponent(match[1]);
+            if (target && target.charAt(0) === "/") {
+              window.history.replaceState(null, "", "/DIU/tutoriales" + target);
+            }
+          }
+        }
+      })();
+    </script>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
