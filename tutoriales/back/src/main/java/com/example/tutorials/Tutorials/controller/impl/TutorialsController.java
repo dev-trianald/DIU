@@ -49,6 +49,7 @@ public class TutorialsController implements TutorialsAPI {
     @Override
     @PutMapping("/tutorials/{id}")
     public TutorialsDto updateTutorial(@RequestBody TutorialsDto tutorial,@PathVariable String id) {
+        tutorial.setId(id);
         return tutorialsService.updateTutorial(tutorial);
     }
 

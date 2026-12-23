@@ -7,6 +7,10 @@ Proyecto de tutoriales con:
 - `docker-compose.yml`: MongoDB (`bitnami/mongodb:latest`) + back.
 - `entregables/`: zips con el código fuente del front y del back.
 
+El front incluye listado, búsqueda por título, alta de tutoriales (`#/add`),
+edición (título, descripción y estado publicado) y borrado (`#/tutorials/:id`).
+Las rutas usan `HashRouter` para funcionar al recargar en GitHub Pages.
+
 ## Arranque local
 
 1. MongoDB + back (Docker):

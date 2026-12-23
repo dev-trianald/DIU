@@ -140,6 +140,12 @@ export default class TutorialsList extends Component {
           >
             Remove All
           </button>
+          <Link
+            to={"/add"}
+            className="m-3 btn btn-sm btn-primary"
+          >
+            Añadir
+          </Link>
         </div>
         <div className="col-md-6">
           {/*Renderizado condicional. Si current tutorial el null se dibuja lo de abajo. Si no,*/}
