@@ -79,10 +79,10 @@ jobs:
           mkdir -p _site/contadorpulsaciones _site/calculadora _site/tutoriales/entregables
           cp index.html _site/index.html
           cp styles.css _site/styles.css
+          cp 404.html _site/404.html
           cp -R contadorpulsaciones/build/. _site/contadorpulsaciones/
           cp -R calculadora/build/. _site/calculadora/
           cp -R tutoriales/front/build/. _site/tutoriales/
-          cp _site/tutoriales/index.html _site/tutoriales/404.html
           cp tutoriales/entregables/*.zip _site/tutoriales/entregables/
           cp tutoriales/docker-compose.yml _site/tutoriales/docker-compose.yml
 
