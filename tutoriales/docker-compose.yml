@@ -1,0 +1,28 @@
+services:
+  mongodb:
+    image: bitnami/mongodb:latest
+    container_name: tutoriales-mongodb
+    environment:
+      - ALLOW_EMPTY_PASSWORD=yes
+      - MONGODB_DATABASE=tutorialsservice_db
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/bitnami/mongodb
+    restart: unless-stopped
+
+  back:
+    build:
+      context: ./back
+    container_name: tutoriales-back
+    environment:
+      - SERVER_PORT=8080
+      - SPRING_DATA_MONGODB_URI=mongodb://mongodb:27017/tutorialsservice_db
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mongodb
+    restart: unless-stopped
+
+volumes:
+  mongodb_data:
