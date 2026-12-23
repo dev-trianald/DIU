@@ -53,15 +53,32 @@ curl -X POST http://localhost:8080/api/v1/tutorials \
 - **Front (GitHub Pages, vía GitHub Actions)**: `.github/workflows/deploy.yml`
   compila `tutoriales/front` con Node 16.13.0 y publica en
   <https://dev-trianald.github.io/DIU/tutoriales/>.
-  Para apuntar al back público, define la variable de repositorio
-  `TUTORIALES_API_URL` con la URL de la API terminada en `/api/v1`
-  (por ejemplo `https://<túnel-o-eb>/api/v1`) y vuelve a ejecutar el workflow.
+  La API pública por defecto es <https://54.156.63.19.sslip.io/api/v1>; se
+  puede sobrescribir definiendo la variable de repositorio
+  `TUTORIALES_API_URL` con otra URL de la API terminada en `/api/v1` y
+  volviendo a ejecutar el workflow.
 - **Back (AWS Elastic Beanstalk)**: `.github/workflows/deploy-back.yml`
   (lanzamiento manual). Requiere los secretos `AWS_ACCESS_KEY_ID` y
   `AWS_SECRET_ACCESS_KEY`, y las variables `AWS_REGION`,
   `EB_APPLICATION_NAME`, `EB_ENVIRONMENT_NAME` y `EB_S3_BUCKET`.
   El entorno de Elastic Beanstalk debe existir con la plataforma Docker.
 
-La URL de AWS y el enlace final se pueden consultar en la consola de AWS
-(EC2 > Instances o Elastic Beanstalk) y, si se usa el túnel `cloudflared`,
-hay que crear la variable `TUTORIALES_API_URL` con esa URL HTTPS.
+Despliegue actual del back:
+
+- Aplicación EB `Tutoriales`, entorno `Tutoriales-env-1` (us-east-1), versión
+  `back-261223-132242` con el `docker-compose.yml` (MongoDB `mongo:7.0` + back
+  Spring Boot empaquetado con su `Dockerfile`).
+- URL HTTP de EB: <http://Tutoriales-env-1.eba-bhsxjmkj.us-east-1.elasticbeanstalk.com>
+- URL HTTPS para el front: <https://54.156.63.19.sslip.io>
+- La API responde en <https://54.156.63.19.sslip.io/api/v1/tutorials> y
+  <https://54.156.63.19.sslip.io/api/v1/tutorials/title/{title}>.
+- HTTPS: certificado de Let's Encrypt emitido con `certbot` para
+  `54.156.63.19.sslip.io` (resuelve a la IP pública de la instancia EC2) y
+  servido por nginx en el puerto 443, que hace proxy al back en el puerto 80.
+  El grupo de seguridad de la instancia tiene abierto el puerto 443.
+- El entorno aparece con salud `Yellow`/`Warning` porque el rol `LabRole` de
+  AWS Academy no tiene permiso para consultar Auto Scaling; la aplicación sí
+  está levantada y responde correctamente.
+- Si la instancia cambia de IP pública, hay que emitir un certificado nuevo
+  para la nueva IP (`<ip>.sslip.io`) y actualizar la variable
+  `TUTORIALES_API_URL` (o el valor por defecto de `deploy.yml`).
